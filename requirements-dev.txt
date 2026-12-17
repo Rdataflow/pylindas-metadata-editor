@@ -1,0 +1,8 @@
+# Python packages for the tests and the tools in tools/.
+# Pinned so that the test runs are reproducible; Dependabot opens a pull request when a new version is out
+# (see .github/dependabot.yml). A pylindas update that changes the description schema makes the
+# "schema in sync" test fail in that pull request – then run tools/sync_schema.py (see README).
+pylindas==1.2.3
+playwright==1.63.0
+PyYAML==6.0.3
+rdflib==7.6.0

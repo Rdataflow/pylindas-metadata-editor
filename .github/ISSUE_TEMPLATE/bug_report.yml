@@ -1,0 +1,66 @@
+name: "Problem melden / Report a problem"
+description: "Etwas funktioniert nicht wie erwartet / Something does not work as expected"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für Ihre Meldung! / Thank you for reporting!
+
+        **Bitte keine vertraulichen Daten / No confidential data:** Fügen Sie keine Editor-Links und keine
+        Inhalte ein, die nicht öffentlich sein dürfen. Issues sind öffentlich. / Do not paste editor links or
+        content that must not be public. Issues are public.
+
+        **Sicherheitslücke? / Security vulnerability?** Bitte nicht hier melden, sondern privat über
+        *Security → Report a vulnerability*. / Please do not report it here; use *Security → Report a vulnerability*.
+  - type: textarea
+    id: what
+    attributes:
+      label: "Was ist passiert? / What happened?"
+      description: "Beschreiben Sie das Problem in eigenen Worten. / Describe the problem in your own words."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Wie kann man es nachvollziehen? / How can we reproduce it?"
+      description: "Schritt für Schritt, was Sie gemacht haben. / Step by step, what you did."
+      placeholder: |
+        1. Editor geöffnet / Opened the editor
+        2. Auf … geklickt / Clicked …
+        3. …
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Was haben Sie erwartet? / What did you expect?"
+  - type: input
+    id: view
+    attributes:
+      label: "Ansicht / View"
+      description: "Expertenansicht oder Ansicht für Mitwirkende / Expert view or contributor view"
+  - type: input
+    id: version
+    attributes:
+      label: "Editor-Version"
+      description: "Steht unten auf der Seite. / Shown at the bottom of the page."
+  - type: input
+    id: language
+    attributes:
+      label: "Sprache der Oberfläche / Interface language"
+  - type: input
+    id: browser
+    attributes:
+      label: "Browser"
+      description: "z. B. / e.g. Firefox 133, Edge 131, Safari 18"
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Bildschirmfotos / Screenshots"
+      description: "Optional. Bitte vertrauliche Inhalte unkenntlich machen. / Optional. Please hide confidential content."
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Datenschutz / Privacy"
+      options:
+        - label: "Meine Meldung enthält keine vertraulichen Daten und keine Editor-Links. / My report contains no confidential data and no editor links."
+          required: true

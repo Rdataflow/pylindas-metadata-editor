@@ -1,0 +1,217 @@
+[
+  {
+    "made_with": "9a3957c (first delivery)",
+    "kind": "contributor link",
+    "hash": "z=rZbNbhs3EIBfhZhjQXkdoyiKvbR2rAZu4MCIEwdtEATUclY7MJfcDmft2IaBvkNfIZe8QE-56U36JAWpXWXlnyBAe5LIGc7PNzMa3cAFlE80tFBCBRoYyl0NDkqwCBoslDfwwrSYPi1CCcehOldP-0WS1gwlpO-qpkqoBg0k66ugahKhawqgAf3Ww1sNhxgrpk4o-I3lOXl1gBQ7QjdLilpZZBWp7R0hC6pDI-gVemlWH52Mhve9wg-m7RyqKsVSBS-GPPmliqHFtQEjaJU1YpL3k37hKDbIUL69gaOXR1BCI9LFsigYlxQFecfZHWNb8jtVU4QOfXocLynGIvCyCHVNFb4P9fuUF9y-0_CU0Uj4n20GL0yL_j_ZXfTeYjStzOqeZ317iU5mC1P3oIfawsGoourVZ1a5VoeZ1jsNCbvK2aGFEvZ2976f7f442_sB1gGaStRJIC-plPPZsaHUP9Va8nMbqvNpgN_iVMOBiTh7vZXtXUMFaDiy6IVqSqWEpDAbWgE0nCHH3F9PNLwJfK5OxUgfoYRDNnVqnzOKvXF0jVAK96hhv6q4N06dIFOwVJFcQQlXaNhdDXHHzlQ4OEsDQi365Cam5H81DadPP52YfDkMy773q084zsm-95vx-A0Np8TtA5ORLORZmHODi94vs-LoeSZXXdJ6jlfqcLxMoRkxgyiB1BAr43DUDmzJGwcaOiPNkOXwanZOPk_-oCvYdoGzcu9z5FdDtK3pOvLLia6xloQuUo4LE3FSv2nphFoskpECbm81pMoMCW-hG-8Hel-OOYhTMdcUPI4IR_EjFAdxBvnaC3Lsq-ZbYW6x86Ed2N1jPMCMm0jvE2LsXOohPX5r0UtunwNk_7WGH6wWu09Aw--rz0xV8036e3CbML9BlnuM8-UA-Mw47Hnke2Zc4A3dM-N6fIztM2wxRvTIKtlTZo15WpG7hI_RxJ7xsZatXTByFzylsl1Mu_ZijOpUjLeGbY2Nw_tDeEc85Dtnxp5VHIRj4nPmwDi9HvsrnxUm-VfabOJJWYxqgYxV4zFtr4QnPghkYz67f5gGY9pkcSZhk_sdRJyIbzViNjraHOb3ZP7y6fzFq3Vb9Lk5SdzWflf__PmXWpAIKuTl6qO_Rq8K1SJXpGxas23nVp8k00zVN8v8o37nxSmhsoRqiW6hWsPneZV79Qs6i6wV-bjAGLxFXivWbPz16u9IsWrQq1f4QVD13mbhnHyDJJnqMcZ4mWjuZDDSs5-3690DGpzxy7gpCuMfPTHasfCTc-YRcg1zY-VST87cTs-3GoI0yHFuScwiIauNi7h2OP5tamjZOFo2AuVbKKZ_djQUX1ZG8V1hH5WlRilyuTQUW2u2GHbsOw0-COYsH35ZwpFXl-iqJi2Pgd0lsVXLYWB_Utc76mBHPScXnh1rNTSGVi9eH6fu-Bc",
+    "expect": {
+      "mode": "contrib",
+      "returned": false,
+      "identifier": "mock-example",
+      "highlight": [
+        "/Description",
+        "/dimensions/*/description",
+        "/dimensions/Wert/unit",
+        "/Contact Point/E-Mail"
+      ],
+      "langs": {
+        "de": "required",
+        "fr": "required",
+        "it": "optional",
+        "en": "optional",
+        "rm": "optional"
+      },
+      "notes": {
+        "/dimensions/Wert/unit": "In welcher Einheit wird gemessen? z. B. KiloGM, PERCENT, NUM"
+      },
+      "title": "Mock Cube – bitte ergänzen / merci de compléter",
+      "path": "/Name/fr",
+      "value": "Cube fictif"
+    }
+  },
+  {
+    "made_with": "9a3957c (first delivery)",
+    "kind": "expert draft link",
+    "hash": "z=rZbNbhs3EIBfhZhjQXkdoyiKvbR2rAZu4MCIEwdtEATUclY7MJfcDmft2IaBvkNfIZe8QE-56U36JAWpXWXlnyBAe5LIGc7PNzMa3cAFlE80tFACggaGcleDgxJsOloob-CFaTF9WoQSjkN1rp72iyStGUpI31VNlVANGkjWV0HVJELXFEAD-q2HtxoOMVZMnVDwG8tz8uoAKXaEbpYUtbLIKlLbO0IWVIdG0Cv00qw-OhkN73uFH0zbOVRViqUKXgx58ksVQ4trA0bQKmvEJO8n_cJRbJChfHsDRy-PoIRGpItlUTAuKQryjrM7xrbkd6qmCB369DheUoxF4GUR6poqfB_q9ykvuH2n4SmjkfA_2wxemBb9f7K76L3FaFqZ1T3P-vYSncwWpu5BD7WFg1FF1avPrHKtDjOtdxoSdpWzQwsl7O3ufT_b_XG29wOsAzSVqJNAXlIp57NjQ6l_qrXk5zZU59MAv8WphgMTcfZ6K9u7hgrQcGTRC9WUSglJYTa0Amg4Q465v55oeBP4XJ2KkT5CCYds6tQ-ZxR74-gaoRTuUcN-VXFvnDpBpmCpIrmCEq7QsLsa4o6dqXBwlgaEWvTJTUzJ_2oaTp9-OjH5chiWfe9Xn3Cck33vN-PxGxpOidsHJiNZyLMw5wYXvV9mxdHzTK66pPUcr9TheJlCM2IGUQKpIVbG4agd2JI3DjR0Rpohy-HV7Jx8nvxBV7DtAmfl3ufIr4ZoW9N15JcTXWMtCV2kHBcm4qR-09IJtVgkIwXc3mpIlRkS3kI33g_0vhxzEKdiril4HBGO4kcoDuIM8rUX5NhXzbfC3GLnQzuwu8d4gBk3kd4nxNi51EN6_Nail9w-B8j-aw0_WC12n4CG31efmarmm_T34DZhfoMs9xjnywHwmXHY88j3zLjAG7pnxvX4GNtn2GKM6JFVsqfMGvO0IncJH6OJPeNjLVu7YOQueEplu5h27cUY1akYbw3bGhuH94fwjnjId86MPas4CMfE58yBcXo99lc-K0zyr7TZxJOyGNUCGavGY9peCU98EMjGfHb_MA3GtMniTMIm9zuIOBHfasRsdLQ5zO_J_OXT-YtX67boc3OSuK39rv758y-1IBFUyMvVR3-NXhWqRa5I2bRm286tPkmmmapvlvlH_c6LU0JlCdUS3UK1hs_zKvfqF3QWWSvycYExeIu8VqzZ-OvV35Fi1aBXr_CDoOq9zcI5-QZJMtVjjPEy0dzJYKRnP2_Xuwc0OOOXcVMUxj96YrRj4SfnzCPkGubGyqWenLmdnm81BGmQ49ySmEVCVhsXce1w_NvU0LJxtGwEyrdQTP_saCi-rIziu8I-KkuNUuRyaSi21mwx7Nh3GnwQzFk-_LKEI68u0VVNWh4Du0tiq5bDwP6krnfUwY56Ti48O9ZqaAytXrw-Tt3xLw",
+    "expect": {
+      "mode": "expert",
+      "returned": false,
+      "identifier": "mock-example",
+      "highlight": [
+        "/Description",
+        "/dimensions/*/description",
+        "/dimensions/Wert/unit",
+        "/Contact Point/E-Mail"
+      ],
+      "langs": {
+        "de": "required",
+        "fr": "required",
+        "it": "optional",
+        "en": "optional",
+        "rm": "optional"
+      },
+      "notes": {
+        "/dimensions/Wert/unit": "In welcher Einheit wird gemessen? z. B. KiloGM, PERCENT, NUM"
+      },
+      "title": "Mock Cube – bitte ergänzen / merci de compléter",
+      "path": "/Name/fr",
+      "value": "Cube fictif"
+    }
+  },
+  {
+    "made_with": "9a3957c (first delivery)",
+    "kind": "returned link",
+    "hash": "z=rZbNbtw2EMdfhZhjwbUcoygKXVp_bAM3cGDEiYM2CAKuOFoNTJHqcGTHDgz0HfoKueQFespt36RPUpArbbT-CAK0p11yRsOZ3_yp0Qe4hPKJhhZKQNDAeeWgBJuWFsoP8Ny0mH4tQgknobpQh_0iWWuGEtJ_VVMlVIMGkvVWUDWJ0A0F0IB-68FbDUcYK6ZOKPhN5Dl5dYAUO0I3S45aWWQVqe0dIQuqIyPoFXppVh-djIH3vcL3pu0cqirlUgUvhjz5pYqhxXUAI2iVNWLGtF-gt73qDGd_pkUv2HPK7bRfOIoNMpRvPsDxi2MooRHpYlkUjEuKgrzj7I6xLfmdqilChz6FjlcUYxF4WYS6pgrfhfpdqhpu32o4ZDQS_ueYY-b_Je6i9xajaWVW9zzr2yt0MluYugc9dB4ORhdVrz6zyp08SixTEqkpKleHFkrY2937frb742zvB1gnaCpRp4G8pEbPZyeGkrqqteXnNlQX0wS_5VANBybi7NVWtXcDFaDh2KIXqim1EpLDbBAKaDhHjll9TzS8DnyhzsRIH6GEIzZ1Etc5xd44ukEohXvUsF9V3BunTpEpWKpIrqGEazTsroe8Y2cqHA5L14da9OmYmIr_1TScfv30PuXNQZP73q8-4XiL9r3fXJ7f0GRt2gfuTYqQb8qcG1z0fpkdx5Nnct0lr2d4rY7GzZSaETOYEkgNsTIOR-_AlrxxoKEz0gxVDk_NLsjn98LgK9h2gbNz73Pm10O2rek68suJr7GWhC5TjQsTcdK_aeuEWixSkAJubzWkzgwFb6Eb9wd6X5Y5iTMxNxQ8jghH8yMUB3MG-coLcuyr5lthbrHzoR3Y3WM8wIybTO8TYuxc0pAe_7XoJcvnANl_TfBD1GL3CWj4ffWZqWq-yX8PbhPm18hyj3HeHACfG5dekQPfc-MCb-ieG9fjY2yfYosxokdWKZ4ya8zTjtwlfIIm9oyPSbZ2wchd8JTadjlV7eWY1ZkYbw3bGhuH9y_hHfNQ75wZe1ZxMI6Fz5kD43R71FdeK0z2r8hscpKyGNUCGavGY5ptCU98EMgmfD7-YRqMac7FmYRN7XcQcSK-JcQcdIw53N_T-YvD-fOXa1n0WZwkbmv6q3_-_EstSAQV8nL10d-gV4VqkStSNg3htnOrT5Jppu6bZX6p33nijFBZQrVEt1Ct4Ys86L36BZ1F1op8XGAM3iKvHWs2_mb1d6RYNejVS3wvqHpvs3FOvkGSTPUEY7xKNHcyGOnZz9v17AENzvhl3DSF8Y-eGO3Y-Mk68wi5h1lYudWTNbfT9a2GIA1ynFsSs0jIauMirg8cP6oaWjaOlo1A-QaK6aeQhuLLyCi-K-yjtiSUIrdLQ7E1Zothxr7V4INgrvLhJ0s49uoKXdWk4TGwuyK2ajlc2J_UzY462FHPyIWnJ1oNwtDq-auTpI5_AQ",
+    "expect": {
+      "mode": "expert",
+      "returned": true,
+      "identifier": "mock-example",
+      "highlight": [
+        "/Description",
+        "/dimensions/*/description",
+        "/dimensions/Wert/unit",
+        "/Contact Point/E-Mail"
+      ],
+      "langs": {
+        "de": "required",
+        "fr": "required",
+        "it": "optional",
+        "en": "optional",
+        "rm": "optional"
+      },
+      "notes": {
+        "/dimensions/Wert/unit": "In welcher Einheit wird gemessen? z. B. KiloGM, PERCENT, NUM"
+      },
+      "title": "Mock Cube – bitte ergänzen / merci de compléter",
+      "path": "/Description/fr",
+      "value": "Rendu par contributeur"
+    }
+  },
+  {
+    "made_with": "82b8514 (before link fixtures)",
+    "kind": "contributor link",
+    "hash": "z=rZbNbtw2EIBfhZhjwbVsoygKXVr_bAM3sGHEsYM2MAKuOFoNTJHqkLJjGwb6Dn2FXPICPeW2b9InKcilNtq1HRhoTxI5o_n5ZmZn7-Eayh0JLZRQgQSGcluCgRI0ggQN5T2cqBbjUyOUcOyqK3HQz6K0ZighvouaqkA1SKCwvHKiphDojhxIQLv24YOEQ_QVUxfI2ZXlKVmxj-Q7QjOJilJoZOGp7Q0hBxSHKqAVaEOz-GTCYHjPCvyo2s6gqGIslbNBkSU7F961uDSgAmqhVVDR-2k_M-QbZCjf38PRmyMooQmh82VRMM7JB-Qto7eUbsluVU3hOrTxY39D3heO54Wra6rwg6s_xLzg4VLCAaMK7n-26WxgmvX_ye6stxq9asOk7nnStzdowmSm6h5kri3sDyqiXnxhkWp1mGhdSojYRcoONZSwu737_WT7x8nuD7AMUFVBnDqyIZZyOjlWFPunWkp-bl11NQ7wJU4l7CuPk_O1bDcNFSDhSKMNVFMsJUSFSW4FkHCB7FN_7Uh45_hKnAUVeg8lHLKqY_tckO-VoTuEMnCPEvaqintlxCkyOU0VhVso4RYVm9sct-9UhdlZHBBq0UY3Pib_q2o4Pu14YtJlHpY9axefcZiTPWtX4_EbKo6J6ycmI1pIszDlBme9nSfFwfMk3HZR6zXeisPhMoamgsqiCFKCr5TBQduxJqsMSOhUaHKW-avJFdk0-Vk3YNs5Tsq9TZHf5mhb1XVk5yNdpTUFuo45zpTHUf3GpQvUYhGNFPDwICFWJie8hm64z_S-HlMQZ0HdkbM4IBzEz1DM4gTy3AZk31fNS2GusbOuzeweMc4w_SrSx4QYOxN7SA5vLdqQ2mcf2X6r4bPVYnsHJPy--MJUNS_S34WHiPkdcnjEOF1mwBfKYM8D3wtlHK_oXijT43NsX2GL3qNFFtGeUEvM44psEj5G5XvG51q2Nk6FTfAUy3Y97trrIaqzoKxWrGtsDD4ewg1xznfKjD0Ln4VD4lNmxzi-HvornQVG-TfabORJaPRihoxVYzFur4jHPwlkZT65f5oGY9xkfhLcKvcNRByJrzViMjrYzPN7On1zMD15u2yLPjUnBbO238U_f_4lZhQCCuT54pO9QysK0SJXJHRcs21nFp9Dohmrr-bpR33jizNCoQnFHM1MtIqv0iq34hc0GlkKsn6G3lmNvFSsWdm7xd-efNWgFW_xY0DRW52EU7INUkhUj9H7m0hzK4EJPdtpu9w9IMEoO_erojD-0ROjHgo_OiceLtUwNVYq9ejM7fj8IMGFBtlPNQU1i8hqZTwuHQ5_mxqaN4bmTYDyPRTjPzsSiq8ro_iu0M_KYqMUqVwSirU1W-QdK6FIm3TTpn3qUlnr8s9B1riUYF3ABOlpxyUcWXGDpmri7snob4i1mOd5_0ncbYn9LfGajHt1LEXuKylOzo9jc_0L",
+    "expect": {
+      "mode": "contrib",
+      "returned": false,
+      "identifier": "mock-example",
+      "highlight": [
+        "/Description",
+        "/dimensions/*/description",
+        "/dimensions/Wert/unit",
+        "/Contact Point/E-Mail",
+        "/Name",
+        "/dimensions/*/name",
+        "/dimensions/*/annotation/*/name"
+      ],
+      "langs": {
+        "de": "required",
+        "fr": "required",
+        "it": "optional",
+        "en": "optional",
+        "rm": "optional"
+      },
+      "notes": {
+        "/dimensions/Wert/unit": "In welcher Einheit wird gemessen? z. B. KiloGM, PERCENT, NUM"
+      },
+      "title": "Mock Cube – bitte ergänzen / merci de compléter",
+      "path": "/Name/fr",
+      "value": "Cube fictif"
+    }
+  },
+  {
+    "made_with": "82b8514 (before link fixtures)",
+    "kind": "expert draft link",
+    "hash": "z=rZbNbtw2EIBfhZhjwbVsoygKXVr_bAM3sGHEsYM2MAKuOFoNTJHqkLJjGwb6Dn2FXPICPeW2b9InKcilNtq1HRhoTxI5o_n5ZmZn7-Eayh0JLZSAIIGh3JZgoAQdjxrKezhRLcanRijh2FVX4qCfRWnNUEJ8FzVVgWqQQGF55URNIdAdOZCAdu3DBwmH6CumLpCzK8tTsmIfyXeEZhIVpdDIwlPbG0IOKA5VQCvQhmbxyYTB8J4V-FG1nUFRxVgqZ4MiS3YuvGtxaUAF1EKroKL3035myDfIUL6_h6M3R1BCE0Lny6JgnJMPyFtGbyndkt2qmsJ1aOPH_oa8LxzPC1fXVOEHV3-IecHDpYQDRhXc_2zT2cA06_-T3VlvNXrVhknd86Rvb9CEyUzVPchcW9gfVES9-MIi1eow0bqUELGLlB1qKGF3e_f7yfaPk90fYBmgqoI4dWRDLOV0cqwo9k-1lPzcuupqHOBLnErYVx4n52vZbhoqQMKRRhuoplhKiAqT3Aog4QLZp_7akfDO8ZU4Cyr0Hko4ZFXH9rkg3ytDdwhl4B4l7FUV98qIU2RymioKt1DCLSo2tzlu36kKs7M4INSijW58TP5X1XB82vHEpMs8LHvWLj7jMCd71q7G4zdUHBPXT0xGtJBmYcoNzno7T4qD50m47aLWa7wVh8NlDE0FlUURpARfKYODtmNNVhmQ0KnQ5CzzV5Mrsmnys27AtnOclHubIr_N0baq68jOR7pKawp0HXOcKY-j-o1LF6jFIhop4OFBQqxMTngN3XCf6X09piDOgrojZ3FAOIifoZjFCeS5Dci-r5qXwlxjZ12b2T1inGH6VaSPCTF2JvaQHN5atCG1zz6y_VbDZ6vF9g5I-H3xhalqXqS_Cw8R8zvk8IhxusyAL5TBnge-F8o4XtG9UKbH59i-wha9R4ssoj2hlpjHFdkkfIzK94zPtWxtnAqb4CmW7XrctddDVGdBWa1Y19gYfDyEG-Kc75QZexY-C4fEp8yOcXw99Fc6C4zyb7TZyJPQ6MUMGavGYtxeEY9_EsjKfHL_NA3GuMn8JLhV7huIOBJfa8RkdLCZ5_d0-uZgevJ22RZ9ak4KZm2_i3_-_EvMKAQUyPPFJ3uHVhSiRa5I6Lhm284sPodEM1ZfzdOP-sYXZ4RCE4o5mploFV-lVW7FL2g0shRk_Qy9sxp5qVizsneLvz35qkEr3uLHgKK3OgmnZBukkKgeo_c3keZWAhN6ttN2uXtAglF27ldFYfyjJ0Y9FH50TjxcqmFqrFTq0Znb8flBggsNsp9qCmoWkdXKeFw6HP42NTRvDM2bAOV7KMZ_diQUX1dG8V2hn5XFRilSuSQUa2u2yDtWQpE26aZN-9Slstbln4OscSnBuoAJ0tOOSziy4gZN1cTdk9HfEGsxz_P-k7jbEvtb4jUZ9-pYitxXUpycH8fm-hc",
+    "expect": {
+      "mode": "expert",
+      "returned": false,
+      "identifier": "mock-example",
+      "highlight": [
+        "/Description",
+        "/dimensions/*/description",
+        "/dimensions/Wert/unit",
+        "/Contact Point/E-Mail",
+        "/Name",
+        "/dimensions/*/name",
+        "/dimensions/*/annotation/*/name"
+      ],
+      "langs": {
+        "de": "required",
+        "fr": "required",
+        "it": "optional",
+        "en": "optional",
+        "rm": "optional"
+      },
+      "notes": {
+        "/dimensions/Wert/unit": "In welcher Einheit wird gemessen? z. B. KiloGM, PERCENT, NUM"
+      },
+      "title": "Mock Cube – bitte ergänzen / merci de compléter",
+      "path": "/Name/fr",
+      "value": "Cube fictif"
+    }
+  },
+  {
+    "made_with": "82b8514 (before link fixtures)",
+    "kind": "returned link",
+    "hash": "z=rZbNbtw2EMdfhZhjwbVsoygKXVp_bAM3sGHYsYM2CAKuOFoNTJHqkLJjGwb6Dn2FXPICPeW2b9InKcilNtq1HRhoT7vkjIYzv_lTo3u4hnJHQgslIEjgtDJQgo5LDeU9nKgW469GKOHYVVfioJ9Fa81QQvwvaqoC1SCBwnLLiZpCoDtyIAHt2oMPEg7RV0xdIGdXkadkxT6S7wjNJDpKoZGFp7Y3hBxQHKqAVqANzeKTCUPgPSvwo2o7g6KKuVTOBkWW7Fx41-IygAqohVZBDWmfodW96BQnf6ZZH7DnmNtpPzPkG2Qo393D0dkRlNCE0PmyKBjn5APyltFbSrdkt6qmcB3aGNrfkPeF43nh6poq_ODqD7FqeHgv4YBRBfc_xxwy_y9xZ73V6FUbJnXPk769QRMmM1X3IHPnYX9wEfXiC4vUycPIMiYRmyJSdaihhN3t3e8n2z9Odn-AZYKqCuLUkQ2x0dPJsaKormpp-bl11dU4wZccKmFfeZxcrFW7GagACUcabaCaYishOkyyUEDCJbJP6tuR8NbxlTgPKvQeSjhkVUdxXZLvlaE7hDJwjxL2qop7ZcQpMjlNFYVbKOEWFZvbnLfvVIX5sHh9qEUbj_Gx-F9Vw_HXju9T2sya3LN28RmHW7Rn7ery_IYqaVM_cW9ihHRTptzgrLfz5DicPAm3XfR6jbficNiMqamgsimClOArZXDwdqzJKgMSOhWaXGV-anJFNr0Xsm_AtnOcnHubMr_N2baq68jOR75Kawp0HWucKY-j_o1bF6jFIgYp4OFBQuxMLngN3bCf6X1dpiTOg7ojZ3FAOJifoZjNCeSFDci-r5qXwlxjZ12b2T1inGH6VaaPCTF2JmpIDv9atCHJZx_ZfkvwOWqxvQMSfl98YaqaF_nvwkPE_BY5PGKcNjPgS2XiKzLzvVTG8YrupTI9Psf2FbboPVpkEeMJtcQ87sgm4WNUvmd8TrK1cSpsgqfYtuuxaq-HrM6DslqxrrEx-PgSbphzvVNm7Fn4bBwKnzI7xvH2oK-0Fhjt35DZ6CSh0YsZMlaNxTjbIh7_JJBV-HT80zQY45zzk-BWtW8g4kh8TYgp6BAz39_T6dnB9OTNUhZ9EicFszb9xT9__iVmFAIK5Pnik71DKwrRIlckdBzCbWcWn0OiGbuv5umlvvHEOaHQhGKOZiZaxVdp0FvxCxqNLAVZP0PvrEZeOtas7N3ib0--atCKN_gxoOitTsYp2QYpJKrH6P1NpLmVwISe7bRdzh6QYJSd-1VTGP_oiVEPjR-tEw-XepiElVo9WnM7Xj9IcKFB9lNNQc0isloZj8sDh4-qhuaNoXkToHwHxfhTSELxdWQU3xX6WVsUSpHaJaFYG7NFnrESijRJN2PapzaVtS6_DrLHewnWBUyQnj64hCMrbtBUTZw9Gf0NsRbzfN9_EndbYn9LvCbjXh1LkXUlxcnFcRTXvw",
+    "expect": {
+      "mode": "expert",
+      "returned": true,
+      "identifier": "mock-example",
+      "highlight": [
+        "/Description",
+        "/dimensions/*/description",
+        "/dimensions/Wert/unit",
+        "/Contact Point/E-Mail",
+        "/Name",
+        "/dimensions/*/name",
+        "/dimensions/*/annotation/*/name"
+      ],
+      "langs": {
+        "de": "required",
+        "fr": "required",
+        "it": "optional",
+        "en": "optional",
+        "rm": "optional"
+      },
+      "notes": {
+        "/dimensions/Wert/unit": "In welcher Einheit wird gemessen? z. B. KiloGM, PERCENT, NUM"
+      },
+      "title": "Mock Cube – bitte ergänzen / merci de compléter",
+      "path": "/Description/fr",
+      "value": "Rendu par contributeur"
+    }
+  },
+  {
+    "made_with": "82b8514 (before link fixtures)",
+    "kind": "returned link, uncompressed (#j=)",
+    "hash": "j=eyJ2IjoxLCJtIjoiZSIsInIiOjEsImwiOiJkZSIsImQiOnsiTmFtZSI6eyJkZSI6Ik1vY2sgQ3ViZSIsImZyIjoiQ3ViZSBmaWN0aWYiLCJpdCI6IkN1Ym8gZml0dGl6aW8iLCJlbiI6Ik1vY2sgQ3ViZSJ9LCJEZXNjcmlwdGlvbiI6eyJkZSI6IkVpbiBCZWlzcGllbC1DdWJlLCBkZXIgc2ltdWxpZXJ0ZSBEYXRlbiBlbnRow6RsdCIsImVuIjoiQW4gZXhhbXBsZSBjdWJlIGNvbnRhaW5pbmcgc29tZSBzaW11bGF0ZWQgZGF0YSIsImZyIjoiUmVuZHUgcGFyIGNvbnRyaWJ1dGV1ciJ9LCJQdWJsaXNoZXIiOlt7IklSSSI6Imh0dHBzOi8vcmVnaXN0ZXIubGQuYWRtaW4uY2gvb3BlbmRhdGFzd2lzcy9vcmcvb2ZmaWNlX29mX01vY2sifV0sIkNyZWF0b3IiOlt7IklSSSI6Imh0dHBzOi8vcmVnaXN0ZXIubGQuYWRtaW4uY2gvb3BlbmRhdGFzd2lzcy9vcmcvb2ZmaWNlX29mX01vY2sifV0sIkNvbnRyaWJ1dG9yIjpbeyJJUkkiOiJodHRwczovL3JlZ2lzdGVyLmxkLmFkbWluLmNoL29wZW5kYXRhc3dpc3Mvb3JnL2J1bmRlc2FtdC1mdXItdW13ZWx0LWJhZnUiLCJOYW1lIjoiQnVuZGVzYW10IGbDvHIgTW9jayBEYXRhIn1dLCJEYXRlIENyZWF0ZWQiOiIyMDI0LTA4LTI2IiwiQ29udGFjdCBQb2ludCI6eyJFLU1haWwiOiJjb250YWN0QG1vY2subGQuYWRtaW4uY2giLCJOYW1lIjoiQnVuZGVzYW10IGbDvHIgTW9jayBEYXRhIn0sIkJhc2UtVVJJIjoiaHR0cHM6Ly9tb2NrLmxkLmFkbWluLmNoLyIsIklkZW50aWZpZXIiOiJtb2NrLWV4YW1wbGUiLCJWZXJzaW9uIjoxLCJXb3JrIFN0YXR1cyI6IkRyYWZ0IiwiVmlzdWFsaXplIjp0cnVlLCJBY2NydWFsIFBlcmlvZGljaXR5IjoieWVhcmx5IiwiTmFtZXNwYWNlIjoibW9jayIsImRpbWVuc2lvbnMiOnsiSmFociI6eyJuYW1lIjp7ImRlIjoiSmFociIsImZyIjoiQW5uw6llIiwiaXQiOiJBbm5vIiwiZW4iOiJZZWFyIn0sImRlc2NyaXB0aW9uIjp7ImRlIjoiSmFociBkZXIgRXJoZWJ1bmcifSwiZGltZW5zaW9uLXR5cGUiOiJLZXkgRGltZW5zaW9uIiwiZGF0YXR5cGUiOiJVUkkiLCJzY2FsZS10eXBlIjoib3JkaW5hbCIsInBhdGgiOiJ5ZWFyIiwiZGF0YS1raW5kIjp7InR5cGUiOiJ0ZW1wb3JhbCIsInVuaXQiOiJ5ZWFyIn0sIm1hcHBpbmciOnsidHlwZSI6ImFkZGl0aXZlIiwiYmFzZSI6Imh0dHBzOi8vbGQuYWRtaW4uY2gvdGltZS95ZWFyLyJ9fSwiU3RhdGlvbiI6eyJuYW1lIjp7ImRlIjoiU3RhdGlvbiIsImZyIjoiU3RhdGlvbiIsIml0IjoiU3RhemlvbmUiLCJlbiI6IlN0YXRpb24ifSwiZGVzY3JpcHRpb24iOnsiZGUiOiJTdGF0aW9uIGRlciBVbnRlcnN1Y2h1bmcifSwiZGltZW5zaW9uLXR5cGUiOiJLZXkgRGltZW5zaW9uIiwic2NhbGUtdHlwZSI6Im5vbWluYWwiLCJkYXRhdHlwZSI6IlVSSSIsInBhdGgiOiJzdGF0aW9uIiwibWFwcGluZyI6eyJ0eXBlIjoicmVwbGFjZSIsInJlcGxhY2VtZW50cyI6eyJCZXJuIjoiaHR0cHM6Ly9tb2NrLmxkLmFkbWluLmNoL3N0YXRpb24vMDEiLCJaw7xyaWNoIjoiaHR0cHM6Ly9tb2NrLmxkLmFkbWluLmNoL3N0YXRpb24vMDIifX19LCJXZXJ0Ijp7Im5hbWUiOnsiZGUiOiJXZXJ0IiwiZnIiOiJWYWxldXIiLCJpdCI6IlZhbG9yZSIsImVuIjoiVmFsdWUifSwiZGVzY3JpcHRpb24iOnsiZGUiOiJHZW1lc3NlbmVyIFdlcnQgYW4gZGVyIFN0YXRpb24ifSwiZGltZW5zaW9uLXR5cGUiOiJNZWFzdXJlIERpbWVuc2lvbiIsImRhdGF0eXBlIjoiZmxvYXQiLCJzY2FsZS10eXBlIjoiaW50ZXJ2YWwiLCJwYXRoIjoidmFsdWUifSwiU3RhbmRhcmRmZWhsZXIiOnsibmFtZSI6eyJkZSI6IlN0YW5kYXJkZmVobGVyIiwiZnIiOiJFcnJldXIgc3RhbmRhcmQiLCJpdCI6IkVycm9yZSBzdGFuZGFyZCIsImVuIjoiU3RhbmRhcmQgZXJyb3IifSwiZGVzY3JpcHRpb24iOnsiZGUiOiJTdGFuZGFyZGZlaGxlciBkZXMgYmVyZWNobmV0ZW4gV2VydHMifSwiZGltZW5zaW9uLXR5cGUiOiJTdGFuZGFyZCBFcnJvciIsImRhdGF0eXBlIjoiZmxvYXQiLCJyZWxhdGVzLXRvIjoidmFsdWUiLCJzY2FsZS10eXBlIjoicmF0aW8iLCJwYXRoIjoic3RhbmRhcmRFcnJvciIsInVuaXQiOiJQRVJDRU5UIn19fSwidSI6eyJ0aXRsZSI6Ik1vY2sgQ3ViZSDigJMgYml0dGUgZXJnw6RuemVuIC8gbWVyY2kgZGUgY29tcGzDqXRlciIsIm1lc3NhZ2UiOiJCaXR0ZSBlcmfDpG56ZW4gU2llIGRpZSBnZWxiIG1hcmtpZXJ0ZW4gRmVsZGVyLCBpbnNiZXNvbmRlcmUgZGllIGZyYW56w7ZzaXNjaGVuIFRleHRlIHVuZCBkaWUgRWluaGVpdCBkZXMgTWVzc3dlcnRzLiIsInJldHVybkVtYWlsIjoiIiwibGFuZ3MiOnsiZGUiOiJyZXF1aXJlZCIsImZyIjoicmVxdWlyZWQiLCJpdCI6Im9wdGlvbmFsIiwiZW4iOiJvcHRpb25hbCIsInJtIjoib3B0aW9uYWwifSwib3RoZXJzRWRpdGFibGUiOmZhbHNlLCJsYW5nIjoiZGUiLCJoaWdobGlnaHQiOlsiL0Rlc2NyaXB0aW9uIiwiL2RpbWVuc2lvbnMvKi9kZXNjcmlwdGlvbiIsIi9kaW1lbnNpb25zL1dlcnQvdW5pdCIsIi9Db250YWN0IFBvaW50L0UtTWFpbCIsIi9OYW1lIiwiL2RpbWVuc2lvbnMvKi9uYW1lIiwiL2RpbWVuc2lvbnMvKi9hbm5vdGF0aW9uLyovbmFtZSJdLCJub3RlcyI6eyIvZGltZW5zaW9ucy9XZXJ0L3VuaXQiOiJJbiB3ZWxjaGVyIEVpbmhlaXQgd2lyZCBnZW1lc3Nlbj8gei4gQi4gS2lsb0dNLCBQRVJDRU5ULCBOVU0ifX19",
+    "expect": {
+      "mode": "expert",
+      "returned": true,
+      "identifier": "mock-example",
+      "highlight": [
+        "/Description",
+        "/dimensions/*/description",
+        "/dimensions/Wert/unit",
+        "/Contact Point/E-Mail",
+        "/Name",
+        "/dimensions/*/name",
+        "/dimensions/*/annotation/*/name"
+      ],
+      "langs": {
+        "de": "required",
+        "fr": "required",
+        "it": "optional",
+        "en": "optional",
+        "rm": "optional"
+      },
+      "notes": {
+        "/dimensions/Wert/unit": "In welcher Einheit wird gemessen? z. B. KiloGM, PERCENT, NUM"
+      },
+      "title": "Mock Cube – bitte ergänzen / merci de compléter",
+      "path": "/Description/fr",
+      "value": "Rendu par contributeur"
+    }
+  }
+]

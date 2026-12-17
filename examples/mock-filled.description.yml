@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../schema/cube_description.schema.json
+# pylindas cube description – created with the cube description editor
+Name:
+  de: Mock Cube
+  fr: Cube fictif
+  it: Cubo fittizio
+  en: Mock Cube
+Description:
+  de: Ein Beispiel-Cube, der simulierte Daten enthält
+  fr: Un exemple de cube contenant des données simulées
+  en: An example cube containing some simulated data
+Publisher:
+  - IRI: https://register.ld.admin.ch/opendataswiss/org/office_of_Mock
+Creator:
+  - IRI: https://register.ld.admin.ch/opendataswiss/org/office_of_Mock
+Contributor:
+  - IRI: https://register.ld.admin.ch/opendataswiss/org/bundesamt-fur-umwelt-bafu
+    Name: Bundesamt für Mock Data
+Date Created: "2024-08-26"
+Contact Point:
+  E-Mail: contact@mock.ld.admin.ch
+  Name: Bundesamt für Mock Data
+Base-URI: https://mock.ld.admin.ch/
+Identifier: mock-example
+Version: 1
+Work Status: Draft
+Visualize: true
+Accrual Periodicity: yearly
+Namespace: mock
+dimensions:
+  Jahr:
+    name:
+      de: Jahr
+      fr: Année
+      it: Anno
+      en: Year
+    description:
+      de: Jahr der Erhebung
+      fr: Année du relevé
+    path: year
+    datatype: URI
+    dimension-type: Key Dimension
+    scale-type: ordinal
+    data-kind:
+      type: temporal
+      unit: year
+    mapping:
+      type: additive
+      base: https://ld.admin.ch/time/year/
+  Station:
+    name:
+      de: Station
+      fr: Station
+      it: Stazione
+      en: Station
+    description:
+      de: Station der Untersuchung
+      fr: Station de mesure
+    path: station
+    datatype: URI
+    dimension-type: Key Dimension
+    scale-type: nominal
+    mapping:
+      type: replace
+      replacements:
+        Bern: https://mock.ld.admin.ch/station/01
+        Zürich: https://mock.ld.admin.ch/station/02
+  Wert:
+    name:
+      de: Wert
+      fr: Valeur
+      it: Valore
+      en: Value
+    description:
+      de: Gemessener Wert an der Station
+      fr: Valeur mesurée
+    path: value
+    datatype: float
+    dimension-type: Measure Dimension
+    scale-type: interval
+    unit: KiloGM
+  Standardfehler:
+    name:
+      de: Standardfehler
+      fr: Erreur standard
+      it: Errore standard
+      en: Standard error
+    description:
+      de: Standardfehler des berechneten Werts
+      fr: Erreur standard
+    path: standardError
+    datatype: float
+    dimension-type: Standard Error
+    scale-type: ratio
+    unit: PERCENT
+    relates-to: value

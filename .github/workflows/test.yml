@@ -1,0 +1,26 @@
+name: test
+
+on:
+  push:
+    branches-ignore: [main]   # main is tested by the deploy workflow (pages.yml) before publishing
+  pull_request:
+  workflow_call:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install
+        run: |
+          pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - name: Validate example template and fixtures with pylindas
+        run: python tools/validate_description.py tests/fixtures/*.yml examples/*.yml
+      - name: Browser tests
+        run: python tests/test_editor.py

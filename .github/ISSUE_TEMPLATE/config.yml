@@ -1,0 +1,4 @@
+# The issue chooser also shows "Report a vulnerability" automatically once private vulnerability reporting
+# is enabled (Settings → Code security), with a link to SECURITY.md. No owner/repo is hard-coded here,
+# so the templates keep working when the repository moves to a new owner.
+blank_issues_enabled: true

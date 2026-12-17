@@ -1,0 +1,30 @@
+name: "Idee vorschlagen / Suggest an idea"
+description: "Eine Verbesserung oder neue Funktion vorschlagen / Suggest an improvement or a new feature"
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für Ihre Idee! / Thank you for your idea!
+        Bitte keine vertraulichen Daten einfügen – Issues sind öffentlich. / Please do not paste confidential data – issues are public.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Welches Problem soll gelöst werden? / What problem should this solve?"
+      description: "Was ist heute mühsam oder nicht möglich? / What is tedious or impossible today?"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Ihre Idee / Your idea"
+      description: "Wie könnte es aussehen oder funktionieren? / How could it look or work?"
+  - type: dropdown
+    id: who
+    attributes:
+      label: "Für wen? / Who would benefit?"
+      multiple: true
+      options:
+        - "Expertinnen und Experten (Vorlage erstellen) / Experts (preparing templates)"
+        - "Mitwirkende (Felder ausfüllen) / Contributors (filling in fields)"
+        - "Entwicklerinnen und Entwickler / Developers"

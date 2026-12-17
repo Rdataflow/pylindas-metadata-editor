@@ -1,0 +1,186 @@
+<https://environment.ld.admin.ch/foen/wood-processing-survey/1/shape> a <http://www.w3.org/ns/shacl#NodeShape>, <https://cube.link/Constraint> ;
+	<http://www.w3.org/ns/shacl#property> [
+		<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cube.link/MeasureDimension> ;
+		<http://schema.org/name> "Holzvolumen"@de, "Wood volume"@en, "Volume de bois"@fr, "Volume di legno"@it ;
+		<http://schema.org/description> "Holzvolumen in Kubikmetern"@de, "Wood volume in cubic meters"@en, "Volume de bois en mètres cubes"@fr, "Volume di legno in metri cubi"@it ;
+		<http://www.w3.org/ns/shacl#path> <https://environment.ld.admin.ch/foendata> ;
+		<http://www.w3.org/ns/shacl#minInclusive> "0.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+		<http://www.w3.org/ns/shacl#maxInclusive> "2548813.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ;
+		<http://qudt.org/schema/qudt/hasUnit> <http://qudt.org/vocab/unit/M3> ;
+		<http://qudt.org/schema/qudt/scaleType> <http://qudt.org/schema/qudt/RatioScale> ;
+		<http://www.w3.org/ns/shacl#datatype> <http://www.w3.org/2001/XMLSchema#decimal> ;
+		<http://www.w3.org/ns/shacl#maxCount> 1 ;
+		<http://www.w3.org/ns/shacl#minCount> 1 ;
+		<http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#Literal> ;
+	], [
+		<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cube.link/KeyDimension> ;
+		<http://schema.org/name> "Region"@de, "Region"@en, "Région"@fr, "Regione"@it ;
+		<http://schema.org/description> "Region - Gruppierung nach Kanton und Forstzone"@de, "Region - Grouping by canton and forest zone"@en, "Région - Groupement par canton et zone forestière"@fr, "Regione - Raggruppamento per cantone e zona forestale"@it ;
+		<http://www.w3.org/ns/shacl#path> <https://environment.ld.admin.ch/foenregion> ;
+		<http://qudt.org/schema/qudt/scaleType> <http://qudt.org/schema/qudt/NominalScale> ;
+		<http://www.w3.org/ns/shacl#maxCount> 1 ;
+		<http://www.w3.org/ns/shacl#minCount> 1 ;
+		<http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#IRI> ;
+		<https://cube.link/meta/dataKind> [
+			<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/GeoShape> ;
+		] ;
+		<http://www.w3.org/ns/shacl#in> (
+			<https://ld.admin.ch/country/CHE>
+			<https://ld.admin.ch/canton/1>
+			<https://ld.admin.ch/canton/2>
+			<https://ld.admin.ch/canton/3>
+			<https://ld.admin.ch/canton/4>
+			<https://ld.admin.ch/canton/5>
+			<https://ld.admin.ch/canton/6>
+			<https://ld.admin.ch/canton/7>
+			<https://ld.admin.ch/canton/8>
+			<https://ld.admin.ch/canton/9>
+			<https://ld.admin.ch/canton/10>
+			<https://ld.admin.ch/canton/11>
+			<https://ld.admin.ch/canton/13>
+			<https://ld.admin.ch/canton/14>
+			<https://ld.admin.ch/canton/15>
+			<https://ld.admin.ch/canton/16>
+			<https://ld.admin.ch/canton/17>
+			<https://ld.admin.ch/canton/18>
+			<https://ld.admin.ch/canton/19>
+			<https://ld.admin.ch/canton/20>
+			<https://ld.admin.ch/canton/21>
+			<https://ld.admin.ch/canton/22>
+			<https://ld.admin.ch/canton/23>
+			<https://ld.admin.ch/canton/24>
+			<https://ld.admin.ch/canton/26>
+			<https://environment.ld.admin.ch/foen/wood/forest-zone/1-1>
+			<https://environment.ld.admin.ch/foen/wood/forest-zone/1-2>
+			<https://environment.ld.admin.ch/foen/wood/forest-zone/1-3>
+			<https://environment.ld.admin.ch/foen/wood/forest-zone/1-4>
+			<https://environment.ld.admin.ch/foen/wood/forest-zone/1-5>
+		) ;
+		<https://cube.link/meta/inHierarchy> [
+			<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cube.link/meta/Hierarchy> ;
+			<http://schema.org/name> "Schweiz" ;
+			<https://cube.link/meta/hierarchyRoot> <https://ld.admin.ch/country/CHE> ;
+			<https://cube.link/meta/nextInHierarchy> [
+				<http://schema.org/name> "Kanton / Forstzone" ;
+				<http://www.w3.org/ns/shacl#path> [
+					<http://www.w3.org/ns/shacl#inversePath> <https://environment.ld.admin.ch/foen/wood-processing-survey/1/subjectOf> ;
+				] ;
+				<https://cube.link/meta/nextInHierarchy> [
+					<http://schema.org/name> "Kanton / Forstzone" ;
+					<http://www.w3.org/ns/shacl#path> <http://schema.org/about> ;
+				] ;
+			] ;
+		] ;
+	], [
+		<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cube.link/KeyDimension> ;
+		<http://schema.org/name> "Essence"@fr, "Holzart"@de, "Wood species"@en, "Specie legnosa"@it ;
+		<http://schema.org/description> "Holzart - Aufteilung in Nadelholz und Laubholz und deren Unterarten"@de, "Wood species - Division into softwood and hardwood and their subtypes"@en, "Essence - Répartition en bois résineux et bois feuillus et leurs sous-types"@fr, "Specie legnosa - Suddivisione in legno di conifere e legno di latifoglie e loro sottotipi"@it ;
+		<http://www.w3.org/ns/shacl#path> <https://environment.ld.admin.ch/foenwoodType> ;
+		<http://qudt.org/schema/qudt/scaleType> <http://qudt.org/schema/qudt/NominalScale> ;
+		<http://www.w3.org/ns/shacl#maxCount> 1 ;
+		<http://www.w3.org/ns/shacl#minCount> 1 ;
+		<http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#IRI> ;
+		<http://www.w3.org/ns/shacl#in> (
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/wood-type/0>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/wood-type/11>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/wood-type/19>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/wood-type/29>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/wood-type/21>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/wood-type/25>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/wood-type/1>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/wood-type/2>
+		) ;
+		<https://cube.link/meta/inHierarchy> [
+			<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cube.link/meta/Hierarchy> ;
+			<http://schema.org/name> "Holz" ;
+			<https://cube.link/meta/hierarchyRoot> <https://environment.ld.admin.ch/foen/wood-processing-survey/1/wood-type/0> ;
+			<https://cube.link/meta/nextInHierarchy> [
+				<http://schema.org/name> "W1" ;
+				<http://www.w3.org/ns/shacl#path> <http://schema.org/hasPart> ;
+				<https://cube.link/meta/nextInHierarchy> [
+					<http://schema.org/name> "W2" ;
+					<http://www.w3.org/ns/shacl#path> <http://schema.org/hasPart> ;
+				] ;
+			] ;
+		] ;
+	], [
+		<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cube.link/KeyDimension> ;
+		<http://schema.org/name> "Produktion"@de, "Production"@fr, "Produzione"@it, "Production"@en ;
+		<http://schema.org/description> "Der gesamte Rundholzeinschnitt teilt sich auf in Schnittholz und Restholz."@de, "The total roundwood cutting is divided into sawnwood and wood residues."@en, "Le débitage total de bois rond se divise en sciages et sous-produits du bois."@fr, "La segagione di tondame totale si suddivide in legname segato e sottoprodotti del legno."@it ;
+		<http://www.w3.org/ns/shacl#path> <https://environment.ld.admin.ch/foenproductionType> ;
+		<http://qudt.org/schema/qudt/scaleType> <http://qudt.org/schema/qudt/NominalScale> ;
+		<http://www.w3.org/ns/shacl#maxCount> 1 ;
+		<http://www.w3.org/ns/shacl#minCount> 1 ;
+		<http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#IRI> ;
+		<http://www.w3.org/ns/shacl#in> (
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/production-type/0>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/production-type/20>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/production-type/30>
+		) ;
+		<https://cube.link/meta/inHierarchy> [
+			<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cube.link/meta/Hierarchy> ;
+			<http://schema.org/name> "P1" ;
+			<https://cube.link/meta/hierarchyRoot> <https://environment.ld.admin.ch/foen/wood-processing-survey/1/production-type/0> ;
+			<https://cube.link/meta/nextInHierarchy> [
+				<http://schema.org/name> "P2" ;
+				<http://www.w3.org/ns/shacl#path> <http://schema.org/hasPart> ;
+			] ;
+		] ;
+	], [
+		<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cube.link/KeyDimension> ;
+		<http://schema.org/name> "Sägereigrössenklasse"@de, "Sawmill size class"@en, "Classe di dimensione delle segherie"@it, "Classe de grandeur des scieries"@fr ;
+		<http://schema.org/description> "Sägereigrössenklasse nach jährlichem Rundholzeinschnitt in m³"@de, "Sawmill size class according to annual roundwood cutting in m³"@en, "Classe di dimensione delle segherie in base alla segagione di tondame in m³"@it, "Classe de grandeur des scieries selon le débitage annuel de bois rond en m³"@fr ;
+		<http://www.w3.org/ns/shacl#path> <https://environment.ld.admin.ch/foensawmillSize> ;
+		<http://qudt.org/schema/qudt/scaleType> <http://qudt.org/schema/qudt/NominalScale> ;
+		<http://www.w3.org/ns/shacl#maxCount> 1 ;
+		<http://www.w3.org/ns/shacl#minCount> 1 ;
+		<http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#IRI> ;
+		<http://www.w3.org/ns/shacl#in> (
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/sawmill-size/0>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/sawmill-size/1>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/sawmill-size/2>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/sawmill-size/3>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/sawmill-size/4>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/sawmill-size/5>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/sawmill-size/6>
+			<https://environment.ld.admin.ch/foen/wood-processing-survey/1/sawmill-size/7>
+		) ;
+		<https://cube.link/meta/inHierarchy> [
+			<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cube.link/meta/Hierarchy> ;
+			<http://schema.org/name> "Grössenklasse" ;
+			<https://cube.link/meta/hierarchyRoot> <https://environment.ld.admin.ch/foen/wood-processing-survey/1/sawmill-size/0> ;
+			<https://cube.link/meta/nextInHierarchy> [
+				<http://schema.org/name> "Grössenklasse" ;
+				<http://www.w3.org/ns/shacl#path> <http://schema.org/hasPart> ;
+			] ;
+		] ;
+	], [
+		<http://www.w3.org/ns/shacl#path> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
+		<http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#IRI> ;
+		<http://www.w3.org/ns/shacl#in> (
+			<https://cube.link/Observation>
+		) ;
+	], [
+		<http://www.w3.org/ns/shacl#path> <https://cube.link/observedBy> ;
+		<http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#IRI> ;
+		<http://www.w3.org/ns/shacl#in> (
+			<https://register.ld.admin.ch/opendataswiss/org/bundesamt-fur-umwelt-bafu>
+		) ;
+	], [
+		<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://cube.link/KeyDimension> ;
+		<http://schema.org/name> "Jahr"@de, "Anno"@it, "Année"@fr, "Year"@en ;
+		<http://schema.org/description> "Jahr der Erhebung"@de, "Year of the survey"@en, "Année de l'enquête"@fr, "Anno dell'indagine"@it ;
+		<http://www.w3.org/ns/shacl#path> <https://environment.ld.admin.ch/foenyear> ;
+		<http://www.w3.org/ns/shacl#minInclusive> "2007"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+		<http://www.w3.org/ns/shacl#maxInclusive> "2025"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+		<http://qudt.org/schema/qudt/scaleType> <http://qudt.org/schema/qudt/IntervalScale> ;
+		<http://www.w3.org/ns/shacl#datatype> <http://www.w3.org/2001/XMLSchema#gYear> ;
+		<http://www.w3.org/ns/shacl#maxCount> 1 ;
+		<http://www.w3.org/ns/shacl#minCount> 1 ;
+		<http://www.w3.org/ns/shacl#nodeKind> <http://www.w3.org/ns/shacl#Literal> ;
+		<https://cube.link/meta/dataKind> [
+			<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2006/time#GeneralDateTimeDescription> ;
+			<http://www.w3.org/2006/time#unitType> <http://www.w3.org/2006/time#unitYear> ;
+		] ;
+	] ;
+	<http://www.w3.org/ns/shacl#closed> true .

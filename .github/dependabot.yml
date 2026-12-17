@@ -1,0 +1,33 @@
+# Dependabot: weekly pull requests for outdated dependencies.
+# https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+updates:
+  # actions used in .github/workflows/
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Zurich"
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # Python packages for tests and tools (requirements-dev.txt)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Zurich"
+    commit-message:
+      prefix: "deps"
+    groups:
+      # test tooling together; pylindas on its own, because a new pylindas may change the schema
+      test-tooling:
+        patterns: ["playwright", "PyYAML", "rdflib"]
+    open-pull-requests-limit: 5
