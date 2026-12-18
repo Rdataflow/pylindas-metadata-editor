@@ -1,5 +1,7 @@
 name: deploy
 
+# Actions are pinned to full commit SHAs (the comment shows the version); Dependabot updates both.
+
 # Tests, then publishes the editor to GitHub Pages, with commit, repository and build date stamped into
 # js/version.js. Needs Settings → Pages → Build and deployment → Source: "GitHub Actions".
 on:
@@ -28,16 +30,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html css js vendor schema examples .nojekyll _site/
+          cp -r index.html css img js vendor schema examples .nojekyll _site/
       - name: Stamp version
         run: python3 tools/stamp_version.py _site/js/version.js --commit "$GITHUB_SHA" --repository "$GITHUB_REPOSITORY"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

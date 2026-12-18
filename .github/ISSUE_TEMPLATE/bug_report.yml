@@ -7,12 +7,13 @@ body:
       value: |
         Danke für Ihre Meldung! / Thank you for reporting!
 
-        **Bitte keine vertraulichen Daten / No confidential data:** Fügen Sie keine Editor-Links und keine
-        Inhalte ein, die nicht öffentlich sein dürfen. Issues sind öffentlich. / Do not paste editor links or
-        content that must not be public. Issues are public.
+        **Issues sind öffentlich / Issues are public.** Der Editor fügt seinen Link unten ein. Er enthält die ganze
+        Beschreibung – prüfen Sie, dass keine vertraulichen oder persönlichen Daten darin stehen, sonst löschen Sie
+        ihn. / The editor fills in its link below. It holds the whole description – check that it contains no
+        confidential or personal data, otherwise delete it.
 
-        **Sicherheitslücke? / Security vulnerability?** Bitte nicht hier melden, sondern privat über
-        *Security → Report a vulnerability*. / Please do not report it here; use *Security → Report a vulnerability*.
+        **Sicherheitslücke? / Security vulnerability?** Nicht hier melden, sondern privat über
+        *Security → Report a vulnerability*. / Do not report it here; use *Security → Report a vulnerability*.
   - type: textarea
     id: what
     attributes:
@@ -23,44 +24,42 @@ body:
   - type: textarea
     id: steps
     attributes:
-      label: "Wie kann man es nachvollziehen? / How can we reproduce it?"
-      description: "Schritt für Schritt, was Sie gemacht haben. / Step by step, what you did."
+      label: "Was haben Sie gemacht? / What did you do?"
+      description: "Optional: die Schritte bis zum Problem. / Optional: the steps that led to the problem."
       placeholder: |
-        1. Editor geöffnet / Opened the editor
-        2. Auf … geklickt / Clicked …
-        3. …
-  - type: textarea
-    id: expected
-    attributes:
-      label: "Was haben Sie erwartet? / What did you expect?"
-  - type: input
-    id: view
-    attributes:
-      label: "Ansicht / View"
-      description: "Expertenansicht oder Ansicht für Mitwirkende / Expert view or contributor view"
-  - type: input
-    id: version
-    attributes:
-      label: "Editor-Version"
-      description: "Steht unten auf der Seite. / Shown at the bottom of the page."
-  - type: input
-    id: language
-    attributes:
-      label: "Sprache der Oberfläche / Interface language"
+        1. …
+        2. …
   - type: input
     id: browser
     attributes:
       label: "Browser"
-      description: "z. B. / e.g. Firefox 133, Edge 131, Safari 18"
+      description: "Wird vom Editor ausgefüllt. / Filled in by the editor."
   - type: textarea
     id: screenshots
     attributes:
       label: "Bildschirmfotos / Screenshots"
-      description: "Optional. Bitte vertrauliche Inhalte unkenntlich machen. / Optional. Please hide confidential content."
+      description: "Optional. Vertrauliche Inhalte unkenntlich machen. / Optional. Hide confidential content."
+  - type: input
+    id: link
+    attributes:
+      label: "Link zum Nachvollziehen / Link to reproduce"
+      description: >-
+        Vom Editor eingefügt (sonst: Link aus der Adresszeile). Er enthält die ganze Beschreibung sowie Ansicht,
+        Sprache und Editor-Version. Enthält er vertrauliche Daten, löschen Sie ihn und stellen Sie das Problem mit
+        einem Beispiel nach. /
+        Filled in by the editor (otherwise: the link from the address bar). It holds the whole description plus view,
+        language and editor version. If it contains confidential data, delete it and reproduce the problem with an example.
+      placeholder: "https://…github.io/…/#z=…"
   - type: checkboxes
     id: privacy
     attributes:
       label: "Datenschutz / Privacy"
+      description: >-
+        Issues sind öffentlich. / Issues are public.
       options:
-        - label: "Meine Meldung enthält keine vertraulichen Daten und keine Editor-Links. / My report contains no confidential data and no editor links."
+        - label: >-
+            **Ich bin einverstanden, dass meine Meldung und die Daten im Feld „Link zum Nachvollziehen“ (falls
+            ausgefüllt) öffentlich übermittelt werden.** Sie enthalten keine vertraulichen oder persönlichen Daten. /
+            **I agree that my report and the data in the field “Link to reproduce” (if filled in) are submitted
+            publicly.** They contain no confidential or personal data.
           required: true

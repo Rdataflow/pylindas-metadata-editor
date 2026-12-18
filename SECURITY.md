@@ -19,7 +19,17 @@ We aim to acknowledge a report within 5 working days and to keep you informed ab
 ## Supported versions
 
 Only the latest version, the one published on GitHub Pages from the `main` branch, receives security fixes.
-The editor is a static web page, so updating means reloading the page.
+Metablix is a static web page, so updating means reloading the page.
+
+## Why the risk is low
+
+Metablix runs entirely in the browser: static files, no server code, no database, no accounts, no cookies, no
+analytics. The content of a description stays in the page and in the part of the link after `#`, which browsers
+never send to a server. Requests leave the browser only when you trigger them: to the LINDAS SPARQL endpoint you
+choose (search text or cube address, never your description), to LINDAS for TERMDAT translation suggestions (the
+text of one field and the language codes) and to GitHub when you open *Report a problem* or *Suggest an idea*. Services
+outside `admin.ch` are contacted only after consent, asked once per user and kept in the browser. The *Privacy* link in the
+footer lists every service; [PRIVACY.md](PRIVACY.md) is the full privacy statement. Details: README, "Architecture: everything runs in the browser".
 
 ## Scope
 
@@ -30,7 +40,7 @@ In scope, for example:
 - query injection through the LINDAS import.
 
 Out of scope:
-- the LINDAS endpoints themselves, pylindas, and GitHub. Report those to their maintainers;
+- the LINDAS endpoints themselves (including the TERMDAT data), pylindas, and GitHub. Report those to their maintainers;
 - the fact that anyone who has an editor link can read and change its content. This is by design: links are
   shared like documents (see README, "Not a security boundary").
 

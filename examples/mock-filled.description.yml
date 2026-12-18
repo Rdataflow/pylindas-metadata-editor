@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/cube_description.schema.json
-# pylindas cube description – created with the cube description editor
+# pylindas cube description – created with Metablix
 Name:
   de: Mock Cube
   fr: Cube fictif

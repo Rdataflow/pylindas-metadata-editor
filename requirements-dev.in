@@ -1,0 +1,9 @@
+# Python packages for the tests and the tools in tools/ (top-level only).
+# requirements-dev.txt is generated from this file with hashes for every package, incl. dependencies:
+#   pip-compile --generate-hashes --allow-unsafe --strip-extras requirements-dev.in
+# Dependabot updates both files (see .github/dependabot.yml). A pylindas update that changes the description
+# schema makes the "schema in sync" test fail in that pull request – then run tools/sync_schema.py (see README).
+pylindas==1.2.3
+playwright==1.66.0
+PyYAML==6.0.5
+rdflib==7.6.0

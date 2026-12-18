@@ -5,7 +5,7 @@
  * in the repository and when the page is opened locally they stay null.
  */
 window.EDITOR_VERSION = {
-  version: "0.1.0",
+  version: "0.2.0",
   commit: null,
   repository: null,
   built: null

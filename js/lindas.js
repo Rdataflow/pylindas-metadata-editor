@@ -48,6 +48,102 @@ ORDER BY DESC(?modified)
 LIMIT 10000`;
   }
 
+  // QUDT units and currencies with symbol and a label in the UI language where there is one, else the English label.
+  // (The preferred label is OPTIONAL: a plain FILTER on it would drop every unit without such a label.)
+  // Currencies exist in two forms: current QUDT has them as units (unit:CCY_CHF, a qudt:Unit), QUDT 2.1 in its own
+  // namespace (http://qudt.org/vocab/currency/CHF, only a qudt:CurrencyUnit). Both are fetched.
+  function unitQuery(lang) {
+    if (!LANGS.includes(lang)) lang = "de";      // only fixed values ever go into the query
+    return `PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX cur: <http://qudt.org/vocab/currency/>
+
+SELECT ?unit ?label ?label_prefered ?label_en ?symbol WHERE {
+  {
+    ?unit a qudt:Unit .
+  } UNION {
+    ?unit a qudt:CurrencyUnit .
+    FILTER(STRSTARTS(STR(?unit), STR(cur:)))
+  }
+  ?unit rdfs:label ?label_en .
+  FILTER(LANG(?label_en) = 'en')
+  OPTIONAL {
+    ?unit rdfs:label ?label_prefered .
+    FILTER(LANG(?label_prefered) = '${lang}')
+  }
+  OPTIONAL { ?unit qudt:symbol ?symbol . }
+  BIND(COALESCE(?label_prefered, ?label_en) AS ?label)
+}
+LIMIT 10000`;
+  }
+
+  const UNIT_NS = "http://qudt.org/vocab/unit/";
+  const CURRENCY_NS = "http://qudt.org/vocab/currency/";
+  // -> [{id, label, labelEn, symbol, currency}], one entry per code, sorted by code.
+  // pylindas writes a unit as http://qudt.org/vocab/unit/<id>, so every entry gets a code in that namespace:
+  // a QUDT 2.1 currency (currency/CHF) becomes CCY_CHF, the code of the same currency in current QUDT.
+  async function listUnits(endpoint, lang) {
+    const json = await sparql(endpoint, unitQuery(lang), "application/sparql-results+json");
+    const byId = new Map();
+    for (const b of (json.results && json.results.bindings) || []) {
+      const iri = b.unit && b.unit.value;
+      if (!iri) continue;
+      let id, fromUnitNs;
+      if (iri.startsWith(UNIT_NS)) { id = iri.slice(UNIT_NS.length); fromUnitNs = true; }
+      else if (iri.startsWith(CURRENCY_NS)) { id = "CCY_" + iri.slice(CURRENCY_NS.length); fromUnitNs = false; }
+      else continue;
+      if (!id || id.includes("/")) continue;
+      const entry = {
+        id,
+        label: (b.label_prefered && b.label_prefered.value) || (b.label && b.label.value) || (b.label_en ? b.label_en.value : ""),
+        labelEn: b.label_en ? b.label_en.value : "",
+        symbol: b.symbol ? b.symbol.value : "",
+        currency: id.startsWith("CCY_"),
+        preferred: !!b.label_prefered,
+        fromUnitNs
+      };
+      const prev = byId.get(id);
+      if (!prev) { byId.set(id, entry); continue; }
+      // the same code more than once (several labels or symbols, or a currency in both forms):
+      // prefer the current QUDT entry and a label in the UI language; keep a symbol found anywhere
+      const better = (entry.fromUnitNs && !prev.fromUnitNs) || (entry.fromUnitNs === prev.fromUnitNs && entry.preferred && !prev.preferred);
+      const keep = better ? entry : prev, other = better ? prev : entry;
+      if (!keep.symbol) keep.symbol = other.symbol;
+      if (!keep.preferred && other.preferred) { keep.label = other.label; keep.preferred = true; }
+      byId.set(id, keep);
+    }
+    return [...byId.values()].map(({ id, label, labelEn, symbol, currency }) => ({ id, label, labelEn, symbol, currency }))
+      .sort((a, b) => a.id.localeCompare(b.id, "en", { sensitivity: "base" }));
+  }
+
+  // Only the cube's own triples and its contact point (no shape): enough for the organisations and contact.
+  function cubeMetaQuery(cubeIri) {
+    if (!/^https?:\/\/[^\s<>"{}|\\^`]+$/.test(cubeIri)) throw new Error("invalid cube IRI");
+    return `PREFIX schema: <http://schema.org/>
+
+CONSTRUCT { ?s ?p ?o } WHERE {
+  {
+    BIND(<${cubeIri}> AS ?s)
+    ?s ?p ?o .
+  } UNION {
+    <${cubeIri}> schema:contactPoint ?s .
+    ?s ?p ?o .
+  }
+}`;
+  }
+
+  const CONTACT_KEYS = ["Publisher", "Creator", "Contributor", "Contact Point"];
+  // -> the "Organisations and contact" part of a cube's description (only the keys the cube has)
+  async function fetchCubeContacts(endpoint, cubeIri) {
+    const st = parseNTriples(await sparql(endpoint, cubeMetaQuery(cubeIri), "application/n-triples"));
+    const meta = cubeMetadata(st, cubeIri);
+    const out = {};
+    for (const k of CONTACT_KEYS) if (meta[k] !== undefined) out[k] = meta[k];
+    return out;
+  }
+
   // The cube's own triples, its contact point, and the whole shape (blank nodes and property shapes).
   function cubeQuery(cubeIri) {
     if (!/^https?:\/\/[^\s<>"{}|\\^`]+$/.test(cubeIri)) throw new Error("invalid cube IRI");
@@ -74,7 +170,7 @@ CONSTRUCT { ?s ?p ?o } WHERE {
   }
 
   async function sparql(endpoint, query, accept) {
-    const res = await fetch(endpoint, {
+    const res = await window.Net.fetch(endpoint, {        // all outside requests: js/net.js
       method: "POST",
       headers: { "Accept": accept, "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ query })
@@ -291,6 +387,42 @@ CONSTRUCT { ?s ?p ?o } WHERE {
     return { key: p, order: order ? parseInt(order.v, 10) : 10000, d };
   }
 
+  // Metadata of the cube itself (as pylindas writes it): names, organisations, contact, dates, status, …
+  function cubeMetadata(st, cubeIri) {
+    const data = {};
+    const name = ml(st, cubeIri, I("schema", "name"));
+    const desc = ml(st, cubeIri, I("schema", "description"));
+    if (Object.keys(name).length) data.Name = name;
+    if (Object.keys(desc).length) data.Description = desc;
+    for (const [k, p] of [["Publisher", "publisher"], ["Creator", "creator"], ["Contributor", "contributor"]]) {
+      const orgs = st.objects(cubeIri, I("schema", p)).filter((o) => o.t === "iri").map((o) => ({ IRI: o.v }));
+      if (orgs.length) data[k] = orgs;
+    }
+    const cp = st.value(cubeIri, I("schema", "contactPoint"));
+    if (cp) {
+      const c = {};
+      const nm = st.value(cp, I("schema", "name")), em = st.value(cp, I("schema", "email"));
+      if (em) c["E-Mail"] = em.v.replace(/^mailto:/i, "");
+      if (nm) c.Name = nm.v;
+      if (cp.t === "iri") c.IRI = cp.v;
+      if (Object.keys(c).length) data["Contact Point"] = c;
+    }
+    for (const [k, p] of [["Date Created", "dateCreated"], ["Date Published", "datePublished"]]) {
+      const v = st.value(cubeIri, I("schema", p));
+      if (v) data[k] = v.v.slice(0, 10);
+    }
+    const status = st.value(cubeIri, I("schema", "creativeWorkStatus"));
+    if (status && /\/(Published|Draft)$/.test(status.v)) data["Work Status"] = status.v.split("/").pop();
+    const works = st.objects(cubeIri, I("schema", "workExample")).map((o) => o.v);
+    if (works.includes("https://ld.admin.ch/application/visualize")) data.Visualize = true;
+    if (works.includes("https://ld.admin.ch/application/opendataswiss")) data.Opendataswiss = true;
+    const themes = st.objects(cubeIri, I("dcat", "theme")).filter((o) => o.t === "iri").map((o) => ({ IRI: o.v }));
+    if (themes.length) data.Themes = themes;
+    const freq = st.value(cubeIri, I("dct", "accrualPeriodicity"));
+    if (freq && FREQUENCY[freq.v.split("/").pop()]) data["Accrual Periodicity"] = FREQUENCY[freq.v.split("/").pop()];
+    return data;
+  }
+
   function toDescription(st, cubeIri) {
     // find the shape: via the cube, or the only cube:Constraint in the data
     let shape = cubeIri ? st.value(cubeIri, I("cube", "observationConstraint")) : null;
@@ -305,38 +437,7 @@ CONSTRUCT { ?s ?p ?o } WHERE {
     const [, base, identifier, version] = m;
     const data = { Identifier: identifier, Version: /^\d+$/.test(version) ? parseInt(version, 10) : version, "Base-URI": base };
 
-    if (cubeHasData) {
-      const name = ml(st, cubeIri, I("schema", "name"));
-      const desc = ml(st, cubeIri, I("schema", "description"));
-      if (Object.keys(name).length) data.Name = name;
-      if (Object.keys(desc).length) data.Description = desc;
-      for (const [k, p] of [["Publisher", "publisher"], ["Creator", "creator"], ["Contributor", "contributor"]]) {
-        const orgs = st.objects(cubeIri, I("schema", p)).filter((o) => o.t === "iri").map((o) => ({ IRI: o.v }));
-        if (orgs.length) data[k] = orgs;
-      }
-      const cp = st.value(cubeIri, I("schema", "contactPoint"));
-      if (cp) {
-        const c = {};
-        const nm = st.value(cp, I("schema", "name")), em = st.value(cp, I("schema", "email"));
-        if (em) c["E-Mail"] = em.v.replace(/^mailto:/i, "");
-        if (nm) c.Name = nm.v;
-        if (cp.t === "iri") c.IRI = cp.v;
-        if (Object.keys(c).length) data["Contact Point"] = c;
-      }
-      for (const [k, p] of [["Date Created", "dateCreated"], ["Date Published", "datePublished"]]) {
-        const v = st.value(cubeIri, I("schema", p));
-        if (v) data[k] = v.v.slice(0, 10);
-      }
-      const status = st.value(cubeIri, I("schema", "creativeWorkStatus"));
-      if (status && /\/(Published|Draft)$/.test(status.v)) data["Work Status"] = status.v.split("/").pop();
-      const works = st.objects(cubeIri, I("schema", "workExample")).map((o) => o.v);
-      if (works.includes("https://ld.admin.ch/application/visualize")) data.Visualize = true;
-      if (works.includes("https://ld.admin.ch/application/opendataswiss")) data.Opendataswiss = true;
-      const themes = st.objects(cubeIri, I("dcat", "theme")).filter((o) => o.t === "iri").map((o) => ({ IRI: o.v }));
-      if (themes.length) data.Themes = themes;
-      const freq = st.value(cubeIri, I("dct", "accrualPeriodicity"));
-      if (freq && FREQUENCY[freq.v.split("/").pop()]) data["Accrual Periodicity"] = FREQUENCY[freq.v.split("/").pop()];
-    }
+    if (cubeHasData) Object.assign(data, cubeMetadata(st, cubeIri));
 
     const dims = new Map();
     for (const prop of st.objects(shape, I("sh", "property"))) {
@@ -366,5 +467,6 @@ CONSTRUCT { ?s ?p ?o } WHERE {
     return data;
   }
 
-  return { ENDPOINTS, LANGS, listQuery, cubeQuery, listCubes, fetchCube, parseNTriples, toDescription };
+  return { ENDPOINTS, LANGS, CONTACT_KEYS, listQuery, cubeQuery, cubeMetaQuery, unitQuery, listCubes, listUnits, fetchCube,
+    fetchCubeContacts, sparql, parseNTriples, toDescription };
 })();

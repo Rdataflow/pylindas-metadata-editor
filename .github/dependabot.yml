@@ -2,7 +2,7 @@
 # https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 version: 2
 updates:
-  # actions used in .github/workflows/
+  # actions used in .github/workflows/ – pinned to commit SHAs with a version comment; Dependabot updates both
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -16,7 +16,10 @@ updates:
       github-actions:
         patterns: ["*"]
 
-  # Python packages for tests and tools (requirements-dev.txt)
+  # Python packages for tests and tools: requirements-dev.in (top level) compiled by pip-compile into
+  # requirements-dev.txt with hashes for every package. Dependabot re-runs pip-compile with the options in the
+  # file header; the Python version comes from .python-version. Version updates cover the four top-level
+  # packages; indirect dependencies (numpy, pandas, …) are updated by Dependabot security updates when needed.
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
