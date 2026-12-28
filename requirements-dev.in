@@ -4,6 +4,6 @@
 # Dependabot updates both files (see .github/dependabot.yml). A pylindas update that changes the description
 # schema makes the "schema in sync" test fail in that pull request – then run tools/sync_schema.py (see README).
 pylindas==1.2.3
-playwright==1.66.0
+playwright==1.66.1
 PyYAML==6.0.5
 rdflib==7.6.0
